@@ -1,5 +1,12 @@
 # Groovity Release Notes
 
+## 2.0.0-rc.18 - April 10, 2018
+
+* Fixes #8 - strip default port from URLs before http request, use more reliable logic for generating host for signature string, resolves issues with servlet-admin in AWS
+* Fixes #9 - http tag now applies Content-Type charset to entity for reliable encoding
+* Fixes #10 - http tag now generates XML body from arbitrary object models when Content-Type is xml derivative
+* Fixes #11 - change configurator order of precedence so that system properties override file properties for application config
+
 ## 2.0.0-rc.17 - April 2, 2018
 
 * Fixes #1 - add test of watch by ID to elasticsearch stressWatch, translate ID to clause for date range query to address 400 error, clean up baseurl after test run
