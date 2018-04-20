@@ -1,5 +1,15 @@
 # Groovity Release Notes
 
+## 2.0.0-rc.19 - April 20, 2018
+
+* Closes #3 - implement store and delete for http data sources with standard REST semantics
+* Fixes #12 - fix npm build and npm/browser cross-compatibility of groovity-events-client js module
+* Closes #14 - add ModelTemplateWriter to support template-based serialization of Models
+* Fixes #15 - moves WebSocket and Ws tag to standalone module so core groovity can startup without javax websocket api
+* Fixes #16 - remove startup check to allow groovity run on only packaged compiled scripts
+* Make type conversion more reliable for numbers, dates and strings, log type conversion errors
+* Speed up XML parsing by avoiding intermediate translation step
+
 ## 2.0.0-rc.18 - April 10, 2018
 
 * Fixes #8 - strip default port from URLs before http request, use more reliable logic for generating host for signature string, resolves issues with servlet-admin in AWS
