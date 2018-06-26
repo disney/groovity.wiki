@@ -1,5 +1,22 @@
 # Groovity Release Notes
 
+## 2.0.0-rc.20 - June 26, 2018
+
+* Fixes #17 - add support for InputStream, File, HttpEntity and DataSource to Hash and Hmac tags; Attachment implements DataSource for compatibility
+* Closes #18 - devolve Attachment to map without implementation details in AttachmentCollector to keep stored metadata clean
+* Fixes #19 - treat CharSequence, byte[], File and InputStream attributes on calls as well-formed entities regardless of type, add unit test showing fix applies to JSON strings
+* Closes #20 - improve data attachment support with md5 hash and store-time reconciliation
+* Fixes #21 - apply entity content type header to request in http tag to ensure boundary parameter is set
+* Fixes #22 - change trait loading behavior and jetty scan config to address errors in maven builds when run without clean
+* Fixes #23 - file data source allows type to define XML as a serialization format, and defaults to explicit JSON instead of relying on default write tag behavior
+* Closes #24 -  broadcast change events on data store and delete using offer(channel:'/data/changes')
+* Closes #25 - add '/data/transfer' async channel for moving data and attachments between types using offer(channel:'/data/transfer’)
+* Fixes #26 - add test case and patch to convert NaN and Infinity to null values when serializing to JSON
+* Add java.io and java.net to packages excluded from devolution during serialization
+* Add preStore() extension point to Stored trait for stacking data reconciliation/diff logic
+* Improve type conversion and recognition
+* Convert portal to use groovity-error-page
+
 ## 2.0.0-rc.19 - April 20, 2018
 
 * Closes #3 - implement store and delete for http data sources with standard REST semantics
