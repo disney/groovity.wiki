@@ -17,6 +17,7 @@ same way in Groovity, but Groovity adds some syntax features that go above and b
   * [Tags in templates](#tags)
   * [Streaming output](#streaming)
 * [Logging](#logging)
+* [Scheduling](#scheduling)
 * [Reflection](#reflection)
 
 ## <a name="setup"></a>Setup
@@ -55,9 +56,9 @@ Groovity groovity = new GroovityBuilder()
 ```
 
 ## <a name="conf"></a>Configuration
-A common concern for real-world applications is being able to control configuration externally, so that environmental details don't leak into code.  Groovity supports a simple declarative syntax for defining configuration keys and default values, and will automatically override the values if a system property is found with the same name.  It also offers a "Configurator" api that can be used to wire in a custom configuration loader, for example to centralize configuration in a shared database.
+A common concern for real-world applications is being able to control configuration externally, so that environmental details don't leak into code.  Groovity supports a simple declarative syntax for defining configuration keys and default values, and will automatically override the values if a system property or environment variable is found with the same name.  It also offers a "Configurator" api that can be used to wire in a custom configuration loader, for example to centralize configuration in a shared database. Configurators are provided to make it easy to load properties from files, folders, resources or urls.
 
-This example shows two example configuration properties with hard-coded defaults; at runtime the template will print out the effective values, which might be the hard-coded value, might come from a system property of the same name, or might come from a custom Configurator.  Custom Configurators have the ability to apply values globally or to specific source folders or scripts, so for example an application with 10 different modules, each requiring a database connection, can be configured with one global connection string or with separate connection strings for each module, as needed.
+This example shows two example configuration properties with hard-coded defaults; at runtime the template will print out the effective values, which might be the hard-coded value, might come from a system property, environment variable, or properties file entry of the same name, or might come from a custom Configurator.  Custom Configurators have the ability to apply values globally or to specific source folders or scripts, so for example an application with 10 different modules, each requiring a database connection, can be configured with one global connection string or with separate connection strings for each module, as needed.
 
 ```
 static conf = [
@@ -440,6 +441,18 @@ log(debug:"This is a normal groovy string with ${someVariable}")
 ~>
 ```
 
+
+## <a name="scheduling"></a>Scheduling
+
+Groovity automatically runs scripts in the background if they have a static schedule declaration; the schedule should be specified as a string formatted as a number followed by one of the following strings to indicate the time unit: 'ms' for milliseconds, 's' for seconds, 'm' for minutes, 'd' for days.  You may also omit the unit for raw milliseconds.
+
+```
+static schedule="5m"
+
+log(info: "Here I am again")
+```
+
+The specified delay will elapse before the first run; after each run completes the delay will elapse in full again before the next run.  Each run is initiated with a new binding, so loose state variables will not persist between executions; static fields may be used to share state from one execution to the next.
 
 ## <a name="reflection"></a>Reflection
 

@@ -39,26 +39,21 @@ To install the javascript library on a web page, an "events" tag is provided, th
   </script>
 ```
 
-Programming the server side of groovity events involves using AsyncChannels with specially structured names.  While the client side uses a flat, simple event name both for sending and receiving, on the server side we have to take care to protect against attempts to access sensitive data over the websocket; so the structure of a client-initiated event is slightly different from a server-initiated event.  This makes it impossible, for example, for a malicious WebSocket client to try and subscribe to server-side events that should remain server-side.
+Programming the server side of groovity events is performed with `emit` and `on` tags that are analogous to the client socket methods.  
 
-To receive an event from a client, the channel key must be a map that specifies the source is *remote*.  The message object received by the channel has 3 fields:
-
- - "data"  = whatever data the client emitted on the socket
- - "session" = javax.websocket.Session that can be used to access request properties or UserPrincipal
- - "callback" = a closure that can be called with any response data to be delivered to the client
+The body of the `on` tag is used to process the payload of incoming events, and it may take a second parameter in order to consult the websocket session in addition to the message data.  The return value of the body is serialized and passed to the javascript callback on the client side.
 
 ```
-accept(channel:[remote:'page-load']){ msg ->
-		log(info:"Page load ${msg.data}")
-	}
+on(event:'page-load'){ page ->
+		log(info:"Page load ${page}")
+}
 
-accept(channel:[remote:'fetch-initial-data']){ msg ->
-    def initialData = load('/some/lib').getData(msg.data, msg.session.userPrincipal.name)
-		msg.callback(initialData)
+on(event:'fetch-initial-data'){ id, session ->
+    load('/some/lib').getData(id, session.userPrincipal.name)
 }
 ```
 
-Server-initiated events are kicked off using the offer() tag to a named event channel for distribution to any number of users, or can be targeted to a specific user.  For example, a data watcher can be used to trigger pushes to clients:
+Server-initiated events are kicked off using the `emit` tag for distribution to any number of users, or can be targeted to a specific user.  For example, a data watcher can be used to trigger pushes to clients:
 
 ```
 static alertWatcher
@@ -68,12 +63,11 @@ static start(){
 	def factory = load('/data/factory')
 	alertWatcher = factory.watch('alert'){ ptr ->
     //public broadcast of alert event
-		offer(channel: [event: 'alert']){ factory(ptr) }
+		emit(event: 'alert'){ factory(ptr) }
 	}
 	pmWatcher = factory.watch('privateMessage'){ ptr ->
-		def pm = factory(ptr)
     //private offer of event only to recipient user
-		offer(channel: [event: 'private-message', user: pm.recipient.name]){ pm }
+		emit(event: 'private-message', user: pm.recipient.name){ factory(ptr) }
 	}
 }
 

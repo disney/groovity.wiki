@@ -1,5 +1,17 @@
 # Groovity Release Notes
 
+## 2.0.0-rc.21 - August 27, 2018
+
+* Fixes #27 - make docs API more resilient
+* Closes #28 - add EnvConfigurator to allow picking up conf values from environment variables
+* Closes #29 - add AsyncChannelObserver API to allow automatic tracking and closing of static async channels to remove boilerplate destruction
+* Closes #30 - add ‘on’ and ‘emit’ tags to simplify and align server-side programming model for groovity-events
+* Closes #31 - When HTTP session is closed (by timeout or invalidation), close associated websocket connections
+* Add GroovityObserver API, replaces both GroovityVisitor and GroovityScriptClassListener with extended functionality
+* Refactor groovity-servlet and groovity-portal to use GroovityObservers for reduced processing
+* Add ScheduleObserver for scripting simple repetitive background activities
+* improve post-unit-test cleanup
+
 ## 2.0.0-rc.20 - June 26, 2018
 
 * Fixes #17 - add support for InputStream, File, HttpEntity and DataSource to Hash and Hmac tags; Attachment implements DataSource for compatibility

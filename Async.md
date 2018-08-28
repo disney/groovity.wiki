@@ -24,20 +24,15 @@ Async is useful by itself when you just want to fire off another thread and forg
 
 Every invocation of the accept tag creates a new asynchronous message queue in the JVM.  The body of the accept tag becomes the message consumer; it will be called 0 or more times depending on how many messages are delivered on the queue before it is closed.  A queue may be closed by a publisher offering "null" or an exception to the queue, or calling close() directly on the queue, or by the consumer calling "halt" to immediately cease processing and discard remaining queued messages, or close() to initiate an orderly close where all remaining enqueued messages are still processed.
 
-There are two distinct logical uses of accept; when used with the "channel" attribute, the queue becomes attached to a named channel topic, and will receive all messages sent to that channel name.  This model supports use cases such as service registration and multiple consumers.  When used without a "channel", an accept queue is a transient, anonymous queue that only be offered to by direct reference; this is most typically used to create a callback channel that can be passed in a message to a service.  Here is an example showing both styles in combination.  First, we will create a long-lived named channel consumer that produces the bytes of any URL passed in, and offers it back to an anonymous callback channel.  Notice the use of static init and destroy methods to manage the lifecycle of the channel - this way it will be cleaned up properly after a recompile.
+There are two distinct logical uses of accept; when used with the "channel" attribute, the queue becomes attached to a named channel topic, and will receive all messages sent to that channel name.  This model supports use cases such as service registration and multiple consumers.  When used without a "channel", an accept queue is a transient, anonymous queue that only be offered to by direct reference; this is most typically used to create a callback channel that can be passed in a message to a service.  Here is an example showing both styles in combination.  First, we will create a long-lived named channel consumer that produces the bytes of any URL passed in, and offers it back to an anonymous callback channel.  Notice the use of static start method to open the channel; channels opened in static start or init methods will automatically be closed when the script is destroyed, so they are automatically cleaned up properly after a recompile.
 
 ```
-static byteFinder
-
-static init(){
-	byteFinder = accept(channel:'byteFinder'){ req ->
+static start(){
+	accept(channel:'byteFinder'){ req ->
 		req.callback.offer{ req.url.bytes }
 	}
 }
 
-static destroy(){
-	byteFinder.close()
-}
 ```
 
 Now we can create a client of the byteFinder.  To pass a message to the byteFinder we use the offer tag, but in our message payload we create an anonymous callback queue using accept, so we can do something with the results - in this case printing out the size and amount of time required to retrieve the URL's payload.
@@ -61,7 +56,7 @@ offer(channel:'byteFinder'){
 Note that message consumers are always executed in a sequential, single-threaded manner, so that message handlers do not have to be concerned with thread safety.  To increase parallelism and throughput for expensive handlers, one can use async within the accept block to allow multiple messages to be processed at once.
 
 ```
-byteFinder = accept(channel:'byteFinder'){ req ->
+accept(channel:'byteFinder'){ req ->
   async{
 	   req.callback.offer{ req.url.bytes }
   }
@@ -71,7 +66,7 @@ byteFinder = accept(channel:'byteFinder'){ req ->
 Anonymous callback channels are eligible for garbage collection if discarded, but it is best practice to close them reliably in case there is another thread waiting for that callback channel to close. This can be done using a traditional try/finally block:
 
 ```
-byteFinder = accept(channel:'byteFinder'){ req ->
+accept(channel:'byteFinder'){ req ->
   async{
     try{
 	    req.callback.offer{ req.url.bytes }
@@ -86,7 +81,7 @@ byteFinder = accept(channel:'byteFinder'){ req ->
 However there is a convenient close method on channels that takes a closure to be executed before closing, and this also makes sure to communicate any runtime errors to the channel, which might get lost using just try/finally:
 
 ```
-byteFinder = accept(channel:'byteFinder'){ req ->
+accept(channel:'byteFinder'){ req ->
   async{
     req.callback.close{
 	    req.callback.offer{ req.url.bytes }
