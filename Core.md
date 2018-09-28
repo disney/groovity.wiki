@@ -404,18 +404,15 @@ calling groovity.run('/myController', new Binding()) will cause the following to
 The quick brown fox jumped over the lazy dog
 ```
 
-You can also explictly stream a template to out using the built in stream function, for example if
+You can also explictly render a template using the built in write tag, for example if
 you want to generate some output but return some other value from your script.
 
 ```
 //greetAndGet.grvt
 name = load('/nameService').getName()
-stream(<~Hello ${name}~>)
+write{<~Hello ${name}~>}
 name
 ```
-
-Technically this has the same effect as using groovy's leftShift operator (out << <~Hello ${name}~>), but the stream function
-has lower runtime overhead.  Avoid use of the groovy "print" and "println" functions as they call toString() on Writables, creating an extra copy of the data which reduces performance.
 
 
 ## <a name="logging"></a>Logging

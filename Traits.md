@@ -11,7 +11,7 @@ a standard Groovy project, but there are some caveats to keep in mind in a Groov
 setting.  Hopefully over time we can whittle this list down.
 
  - @CompileStatic annotations can be used on trait methods, BUT they will not be able to
- compile if they rely on any built-in groovity functions like load, tag or stream
+ compile if they rely on any built-in groovity functions like run, load or tag
  - Trait methods are invisible and untracked by groovity statistics
  - there is no dedicated documentation ability for traits (though they do appear in inheriting class docs)
  - compiling a trait at runtime requires a "force compile all" for dependencies to get updated properly
