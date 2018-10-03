@@ -15,7 +15,7 @@ To leverage groovity-jar-runner, you would set your application to use *jar* pac
   <name>Groovity jar runner app</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <groovity.version>2.0.0-rc.21</groovity.version>
+    <groovity.version>2.0.0</groovity.version>
   </properties>
   <build>
     <plugins>

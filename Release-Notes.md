@@ -1,5 +1,14 @@
 # Groovity Release Notes
 
+## 2.0.0 - October 3, 2018
+
+* Closes #32 - improve groovity-elasticsearch to support complex JSON format queries and hit/aggregation processing
+* Closes #33 - add statistics gathering for async, accept and await tags to improve visibility into multithreaded performance
+* Closes #34 - file data source improved to perform write and rename for atomic updates
+* Closes #35 - new groovity-data-service module offers general purpose REST API for groovity-data types
+* resolve issues building Groovity under Windows
+* add Referent interface to make it easier for Java code to test whether an object carries a pointer
+
 ## 2.0.0-rc.21 - August 27, 2018
 
 * Fixes #27 - make docs API more resilient
