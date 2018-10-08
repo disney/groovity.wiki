@@ -42,3 +42,4 @@ Groovity is comprised of several different modules
 * [groovity-portal](Portal) a web portal framework built in groovity offering administration of users, groups, roles and configuration
 * [groovity-sample-portal](Sample-Portal) a small sample portal built using the groovity-portal framework
 * [groovity-crypto](Crypto) a groovity module offering simple encrypt/decrypt method for working with sensitive data
+* [groovity-data-service](https://github.com/disney/groovity/tree/develop/groovity-data-service) a general purpose REST API for groovity-data based models

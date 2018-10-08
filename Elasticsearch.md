@@ -146,3 +146,5 @@ factory('content','_search?q=weather').each{
 ```
 
 As long as the type of each result in elasticsearch exactly corresponds to the groovity type name, the result list from the query will contain an appropriate mixture of your DataModel types based on the elasticsearch types.  So it pays to make sure you use the same type names in groovity and elasticsearch.  The Content class itself doesn't implement any domain fields as it is only used here as a placeholder for the other data types.
+
+You can perform more complex elasticsearch queries, for example processing aggregations or highlights, by using the elasticsearch "source" parameter on the search query url, or by directly supplying a JSON format query in place of a URL format query string.  If you use either of these mechanisms, the target data type must be prepared to ingest the raw elasticsearch response and explicitly process hits and/or aggregations.
