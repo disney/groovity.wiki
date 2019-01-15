@@ -1,5 +1,18 @@
 # Groovity Release Notes
 
+## 2.0.2 - January 15, 2019
+
+* Fixes #40 - fix intermittent trait loading issues by moving compiler verification earlier
+* Memory data source clears stored objects on destroy
+* Add length check before parsing CORS Origin port
+
+## 2.0.1 - November 26, 2018
+
+* Fixes #36 - support for Elasticsearch 6.x
+* Fixes #37 - address model transform edge cases
+* Closes #38 - safe access to Shared models during data-service updates
+* Closes #39 - speed up builds 
+
 ## 2.0.0 - October 3, 2018
 
 * Closes #32 - improve groovity-elasticsearch to support complex JSON format queries and hit/aggregation processing
