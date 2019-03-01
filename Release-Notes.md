@@ -1,5 +1,13 @@
 # Groovity Release Notes
 
+## 2.0.4 - February 28, 2019
+
+* Fixes #41 - change elasticsearch dateRange implementation to use scroll API to avoid race condition
+* Fixes #42 - add test and fix for writing escaped output to string
+* Fixes #43 - change order of operations to protect Minify tag buffer from overflow in error conditions
+* Closes #44 - suppress repetitive stack trace logging in data factory watch
+* Fixes #45 - use delete body to submit scroll\_id to elasticsearch to solve 413 responses with large scroll\_ids in the path; requires adding support for delete body to http tag
+
 ## 2.0.2 - January 15, 2019
 
 * Fixes #40 - fix intermittent trait loading issues by moving compiler verification earlier

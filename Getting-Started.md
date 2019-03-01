@@ -5,7 +5,7 @@ There are two approaches to getting your first Groovity project off the ground; 
 ## Getting Started with Maven
 
 To get started with Maven, you can download
-[groovity-hello-world.zip](https://search.maven.org/remotecontent?filepath=com/disney/groovity/groovity-hello-world/2.0.2/groovity-hello-world-2.0.2.zip),
+[groovity-hello-world.zip](https://search.maven.org/remotecontent?filepath=com/disney/groovity/groovity-hello-world/2.0.4/groovity-hello-world-2.0.4.zip),
 which offers a pre-packaged starter web application.  To run this project you will need to have both JDK 1.8+ and Maven 3+ installed already.
 
 See [Installing Maven](https://maven.apache.org/install.html) for help with first-time setup of Maven.
@@ -84,7 +84,7 @@ A standard maven project definition file configures the groovity plugins that ca
 			<plugin>
 				<groupId>com.disney.groovity</groupId>
 				<artifactId>groovity-maven-plugin</artifactId>
-				<version>2.0.2</version>
+				<version>2.0.4</version>
 				<executions>
 					<execution>
 						<id>groovityTest</id>
@@ -112,7 +112,7 @@ A standard maven project definition file configures the groovity plugins that ca
 		<dependency>
 			<groupId>com.disney.groovity</groupId>
 			<artifactId>groovity-servlet</artifactId>
-			<version>2.0.2</version>
+			<version>2.0.4</version>
 		</dependency>
 	</dependencies>
 </project>
@@ -161,13 +161,13 @@ See [Http](Http) for more information on executing HTTP requests.
 ## Getting Started with Groovity standalone
 
 If you are not ready to take the dive into Maven, you can also download a standalone groovity runtime in
-[groovity-standalone.zip](https://search.maven.org/remotecontent?filepath=com/disney/groovity/groovity-standalone/2.0.2/groovity-standalone-2.0.2.zip),
+[groovity-standalone.zip](https://search.maven.org/remotecontent?filepath=com/disney/groovity/groovity-standalone/2.0.4/groovity-standalone-2.0.4.zip),
 which requires only JDK 1.8+ to be installed already.
 
 You can fire up the groovity runtime with embedded jetty server on port 9880 using the java -jar command to execute the jar file contained in the distribution.  
 
 ```
-java -jar groovity-standalone-2.0.2.jar
+java -jar groovity-standalone-2.0.4.jar
 ```
 
 See [Standalone](Standalone) for information on the directory layout of groovity-standalone
@@ -205,7 +205,7 @@ To exit the groovity runtime, enter `q` or `CTRL-C`.
 You can also change the port groovity-standalone runs on by passing the desired port as an argument to the java command:
 
 ```
-java -jar groovity-standalone-2.0.2.jar 8080
+java -jar groovity-standalone-2.0.4.jar 8080
 ```
 
 Out of the box, groovity standalone ships with just one file, the same hello-world server script contained in the maven starter project.
